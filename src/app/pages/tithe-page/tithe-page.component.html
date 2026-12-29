@@ -17,6 +17,9 @@
     <div class="copy_div" [cdkCopyToClipboard]="getTotal()">
         Total: R$ {{getTotal() | customNumber}}
     </div>
+    <button mat-button class="default_button" (click)="consumeAlreadyPaidBalance()">
+        Consume already paid tithing balance
+    </button>
 </div>
 
 <div class="tables">

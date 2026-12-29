@@ -25,6 +25,10 @@ export class SourceService {
     return this.http.get<Source[]>(`${environment.apiHost}/source?id=${sourceId}`)
   }
 
+  getTithingConsumptions(sourceId: number) {
+    return this.http.get<any[]>(`${environment.apiHost}/source/${sourceId}/tithing-consumptions`);
+  }
+
   updateSource(source: any) {
     return this.http.put(`${environment.apiHost}/source`, source)
   }

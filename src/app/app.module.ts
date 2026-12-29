@@ -100,6 +100,7 @@ import { BalanceComparisonDialogComponent } from './dialogs/balance-comparison-d
 import { InstallAppPageComponent } from './pages/install-app-page/install-app-page.component';
 import { SelectPluggyBillDialogComponent } from './dialogs/select-pluggy-bill-dialog/select-pluggy-bill-dialog.component';
 import { YieldCalculationDialogComponent } from './dialogs/yield-calculation-dialog/yield-calculation-dialog.component';
+import { TithingConsumptionHistoryDialogComponent } from './dialogs/tithing-consumption-history-dialog/tithing-consumption-history-dialog.component';
 
 
 const MATERIAL_MODULES = [
@@ -166,7 +167,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     BalanceComparisonDialogComponent,
     InstallAppPageComponent,
     SelectPluggyBillDialogComponent,
-    YieldCalculationDialogComponent
+    YieldCalculationDialogComponent,
+    TithingConsumptionHistoryDialogComponent
   ],
   imports: [
     BrowserModule,

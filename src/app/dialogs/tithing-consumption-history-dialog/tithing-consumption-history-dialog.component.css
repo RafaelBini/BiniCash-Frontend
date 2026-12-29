@@ -1,0 +1,16 @@
+.history_table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.history_table th,
+.history_table td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.history_table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}

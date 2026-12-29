@@ -12,7 +12,7 @@ table {
     table-layout: auto;
 }
 
-.tables { display: flex; flex-direction: column; gap: 16px; align-items: stretch; width: 100%; overflow-x: auto; }
+.tables { display: flex; flex-direction: column; gap: 16px; align-items: stretch; width: 100%; }
 
 div {
     margin: auto;

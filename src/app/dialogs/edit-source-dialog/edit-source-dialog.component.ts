@@ -5,6 +5,7 @@ import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dial
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CurrencyService } from 'src/app/services/currency.service';
 import { NewCurrencyComponent } from '../new-currency/new-currency.component';
+import { TithingConsumptionHistoryDialogComponent } from '../tithing-consumption-history-dialog/tithing-consumption-history-dialog.component';
 
 @Component({
   selector: 'app-edit-source-dialog',
@@ -55,6 +56,17 @@ export class EditSourceDialogComponent implements OnInit {
 
   save() {
     if (this.sourceId) this.sourceService.updateSource(this.source).toPromise();
+  }
+
+  showTithingConsumptionHistory() {
+    this.sourceService.getTithingConsumptions(this.source.id).subscribe({
+      next: rows => this.dialog.open(TithingConsumptionHistoryDialogComponent, {
+        width: '700px',
+        maxWidth: '95vw',
+        data: { sourceName: this.source.name, rows },
+      }),
+      error: error => this.snack.open(error.error?.msg || 'Não foi possível carregar o extrato.', undefined, { duration: 4000 }),
+    });
   }
 
   create() {

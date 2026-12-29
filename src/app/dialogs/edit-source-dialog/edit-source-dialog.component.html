@@ -27,6 +27,7 @@
     <div *ngIf="source.isInvestingSource">
         Already paid tithing (R$)
         <input type="number" min="0" step="0.01" [(ngModel)]="source.alreadyPaidTithingValue" (ngModelChange)="save()" class="default_input" />
+        <button type="button" mat-stroked-button (click)="showTithingConsumptionHistory()">Statement</button>
     </div>
     <div>
         Currency <select [(ngModel)]="source.currencyId" [disabled]="sourceId != undefined" class="default_input">

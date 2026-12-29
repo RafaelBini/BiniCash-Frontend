@@ -1,0 +1,21 @@
+<h2 mat-dialog-title>Tithing consumption — {{data.sourceName}}</h2>
+<mat-dialog-content>
+    <p *ngIf="!data.rows.length">No tithing balance has been consumed for this source.</p>
+    <table *ngIf="data.rows.length" class="history_table">
+        <tr>
+            <th>Consumed on</th>
+            <th>Transaction date</th>
+            <th>Transaction #</th>
+            <th>Value</th>
+        </tr>
+        <tr *ngFor="let row of data.rows">
+            <td>{{row.consumedAt | customDate:'shortDate'}}</td>
+            <td>{{row.transactionDate | customDate:'shortDate'}}</td>
+            <td>{{row.transactionId}}</td>
+            <td>R$ {{row.consumedValue | customNumber}}</td>
+        </tr>
+    </table>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button (click)="close()">Close</button>
+</mat-dialog-actions>

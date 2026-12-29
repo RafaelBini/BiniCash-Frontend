@@ -94,6 +94,10 @@ export class TransactionService {
     return this.http.get<any[]>(`${environment.apiHost}/transaction/investing-tithing-debits?startDate=${start}&endDate=${end}`);
   }
 
+  consumeInvestingTithingBalance(items: Array<{ transactionId: number; value: number }>) {
+    return this.http.post<any>(`${environment.apiHost}/transaction/consume-investing-tithing-balance`, { items });
+  }
+
   getMigrations() {
     return this.http.get<any>(`${environment.apiHost}/transaction/migrations`)
   }
