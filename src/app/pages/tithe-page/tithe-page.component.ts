@@ -2,6 +2,8 @@ import { Source } from './../../models/source';
 import { Component, OnInit } from '@angular/core';
 import { Credit } from 'src/app/models/credit';
 import { TransactionService } from 'src/app/services/transaction.service';
+import { MatDialog } from '@angular/material/dialog';
+import { YieldCalculationDialogComponent } from 'src/app/dialogs/yield-calculation-dialog/yield-calculation-dialog.component';
 
 @Component({
   selector: 'app-tithe-page',
@@ -17,7 +19,8 @@ export class TithePageComponent implements OnInit {
   endDate: string = `${this.tday.getFullYear()}-${(this.tday.getMonth() + 1).toString().padStart(2, '0')}-01`;
 
   constructor(
-    private transactionService: TransactionService
+    private transactionService: TransactionService,
+    private dialog: MatDialog,
   ) { }
 
   async ngOnInit() {
@@ -41,9 +44,18 @@ export class TithePageComponent implements OnInit {
       if (paidRemaining[sourceId] === undefined) paidRemaining[sourceId] = Number(debit.sourceAlreadyPaidTithingValue) || 0;
       const grossYield = Number(debit.grossYield) || 0;
       const appliedPaid = debit.consider ? Math.min(paidRemaining[sourceId], grossYield) : 0;
+      debit.paidTithingDeduction = appliedPaid;
       debit.calculatedYield = Math.max(0, grossYield - appliedPaid);
       if (debit.consider) paidRemaining[sourceId] -= appliedPaid;
     }
+  }
+
+  showYieldCalculation(debit: any) {
+    this.dialog.open(YieldCalculationDialogComponent, {
+      width: '760px',
+      maxWidth: '95vw',
+      data: debit,
+    });
   }
 
   getFormula() {

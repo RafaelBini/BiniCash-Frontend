@@ -99,6 +99,7 @@ import { UserAiChatComponent } from './pieces/user-ai-chat/user-ai-chat.componen
 import { BalanceComparisonDialogComponent } from './dialogs/balance-comparison-dialog/balance-comparison-dialog.component';
 import { InstallAppPageComponent } from './pages/install-app-page/install-app-page.component';
 import { SelectPluggyBillDialogComponent } from './dialogs/select-pluggy-bill-dialog/select-pluggy-bill-dialog.component';
+import { YieldCalculationDialogComponent } from './dialogs/yield-calculation-dialog/yield-calculation-dialog.component';
 
 
 const MATERIAL_MODULES = [
@@ -164,7 +165,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     UserAiChatComponent,
     BalanceComparisonDialogComponent,
     InstallAppPageComponent,
-    SelectPluggyBillDialogComponent
+    SelectPluggyBillDialogComponent,
+    YieldCalculationDialogComponent
   ],
   imports: [
     BrowserModule,

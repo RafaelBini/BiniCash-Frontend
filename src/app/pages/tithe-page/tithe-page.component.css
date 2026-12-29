@@ -24,6 +24,8 @@ td {
     border-bottom: 1px dashed gray;
 }
 
+.yield_value { border: 0; background: transparent; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
 tr:hover {
     background-color: whitesmoke;
 }

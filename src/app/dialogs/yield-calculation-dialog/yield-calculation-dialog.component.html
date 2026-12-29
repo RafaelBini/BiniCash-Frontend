@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>Calculated Yield Details</h2>
+<mat-dialog-content>
+    <p><strong>{{data.sourceName}}</strong> — {{data.transactionDate | customDate:'shortDate'}}</p>
+
+    <h3>Passive income credits</h3>
+    <table class="detail_table">
+        <tr><th>Date</th><th>Description</th><th>Value</th></tr>
+        <tr *ngFor="let item of data.passiveIncomeBreakdown">
+            <td>{{item.date | customDate:'shortDate'}}</td>
+            <td>{{item.description}}</td>
+            <td>R$ {{item.value | customNumber}}</td>
+        </tr>
+        <tr *ngIf="!data.passiveIncomeBreakdown?.length"><td colspan="3">No qualifying passive income credits.</td></tr>
+        <tr class="total_row"><td colspan="2">Passive income total</td><td>R$ {{data.passiveIncomeTotal | customNumber}}</td></tr>
+    </table>
+
+    <h3>Source balance before withdrawal</h3>
+    <table class="detail_table">
+        <tr><th>Date</th><th>Description</th><th>Value</th></tr>
+        <tr *ngFor="let item of data.balanceBreakdown">
+            <td>{{item.date | customDate:'shortDate'}}</td>
+            <td>{{item.description}}</td>
+            <td>R$ {{item.value | customNumber}}</td>
+        </tr>
+        <tr class="total_row"><td colspan="2">Balance before withdrawal</td><td>R$ {{data.balanceBeforeWithdrawal | customNumber}}</td></tr>
+    </table>
+
+    <h3>Yield calculation</h3>
+    <table class="detail_table calculation_table">
+        <tr><td>Passive income total ÷ balance before withdrawal</td><td>{{data.yieldRate * 100 | customNumber}}%</td></tr>
+        <tr><td>Withdrawal value</td><td>R$ {{data.value | customNumber}}</td></tr>
+        <tr><td>Gross calculated yield</td><td>R$ {{data.grossYield | customNumber}}</td></tr>
+        <tr><td>Already paid tithing applied</td><td>− R$ {{data.paidTithingDeduction | customNumber}}</td></tr>
+        <tr class="total_row"><td>Calculated yield{{data.consider ? '' : ' (not considered)'}}</td><td>R$ {{data.calculatedYield | customNumber}}</td></tr>
+    </table>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button (click)="close()">Close</button>
+</mat-dialog-actions>

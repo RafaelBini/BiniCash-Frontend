@@ -51,7 +51,7 @@
         <td>{{debit.sourceName}}</td>
         <td>{{debit.description}}</td>
         <td>R$ {{debit.value | customNumber}}</td>
-        <td>R$ {{debit.calculatedYield | customNumber}}</td>
+        <td><button type="button" class="yield_value" (click)="showYieldCalculation(debit)" aria-label="Show calculated yield details">R$ {{debit.calculatedYield | customNumber}}</button></td>
         <td align="center"><mat-checkbox [(ngModel)]="debit.consider" (ngModelChange)="recalculateInvestingYields()"></mat-checkbox></td>
     </tr>
 </table>

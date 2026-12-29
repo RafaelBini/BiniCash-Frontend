@@ -1,0 +1,26 @@
+.detail_table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.detail_table th,
+.detail_table td {
+    padding: 7px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.detail_table th:last-child,
+.detail_table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.total_row {
+    font-weight: 600;
+}
+
+h3 {
+    margin-top: 22px;
+}
