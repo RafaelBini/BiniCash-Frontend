@@ -17,9 +17,6 @@
     <div class="copy_div" [cdkCopyToClipboard]="getTotal()">
         Total: R$ {{getTotal() | customNumber}}
     </div>
-    <button mat-button class="default_button" (click)="consumeAlreadyPaidBalance()">
-        Consume already paid tithing balance
-    </button>
 </div>
 
 <div class="tables">
@@ -58,6 +55,12 @@
         <td align="center"><mat-checkbox [(ngModel)]="debit.consider" (ngModelChange)="recalculateInvestingYields()"></mat-checkbox></td>
     </tr>
 </table>
+</div>
+
+<div class="consume_balance_action">
+    <button mat-button class="default_button" (click)="consumeAlreadyPaidBalance()">
+        Consume already paid tithing balance
+    </button>
 </div>
 
 <div style="height: 100px;"></div>
