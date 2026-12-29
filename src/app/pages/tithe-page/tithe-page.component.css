@@ -12,7 +12,7 @@ table {
     table-layout: auto;
 }
 
-.tables { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; width: 100%; overflow-x: auto; }
+.tables { display: flex; flex-direction: column; gap: 16px; align-items: stretch; width: 100%; overflow-x: auto; }
 
 div {
     margin: auto;
@@ -30,6 +30,3 @@ tr:hover {
     background-color: whitesmoke;
 }
 
-@media (max-width: 900px) {
-    .tables { grid-template-columns: 1fr; }
-}
