@@ -7,9 +7,12 @@
 }
 
 table {
-    margin: auto;
     border-collapse: collapse;
+    width: 100%;
+    table-layout: auto;
 }
+
+.tables { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; width: 100%; overflow-x: auto; }
 
 div {
     margin: auto;
@@ -23,4 +26,8 @@ td {
 
 tr:hover {
     background-color: whitesmoke;
+}
+
+@media (max-width: 900px) {
+    .tables { grid-template-columns: 1fr; }
 }

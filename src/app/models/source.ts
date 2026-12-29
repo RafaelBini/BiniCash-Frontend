@@ -11,6 +11,8 @@ export interface Source {
     imageUrl: string,
     Currency: Currency,
     active: boolean,
+    isInvestingSource: boolean,
+    alreadyPaidTithingValue: number,
     User: User,
     createdAt?: string,
     updatedAt?: string,

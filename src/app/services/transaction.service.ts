@@ -88,6 +88,12 @@ export class TransactionService {
     return this.http.get<any[]>(`${environment.apiHost}/transaction/balances-by-sources`)
   }
 
+  getInvestingTithingDebits(startDate: Date, endDate: Date) {
+    const start = startDate.toISOString().substring(0, 10);
+    const end = endDate.toISOString().substring(0, 10);
+    return this.http.get<any[]>(`${environment.apiHost}/transaction/investing-tithing-debits?startDate=${start}&endDate=${end}`);
+  }
+
   getMigrations() {
     return this.http.get<any>(`${environment.apiHost}/transaction/migrations`)
   }

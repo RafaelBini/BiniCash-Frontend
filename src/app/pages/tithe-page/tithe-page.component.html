@@ -19,6 +19,7 @@
     </div>
 </div>
 
+<div class="tables">
 <table>
     <tr>
         <td>Date</td>
@@ -35,5 +36,25 @@
         <td align="center"><mat-checkbox [(ngModel)]="credit.consider"></mat-checkbox></td>
     </tr>
 </table>
+
+<table>
+    <tr>
+        <td>Date</td>
+        <td>Source</td>
+        <td>Description</td>
+        <td>Value</td>
+        <td>Calculated Yield</td>
+        <td>Consider</td>
+    </tr>
+    <tr *ngFor="let debit of investingDebits">
+        <td>{{debit.transactionDate | customDate:'shortDate'}}</td>
+        <td>{{debit.sourceName}}</td>
+        <td>{{debit.description}}</td>
+        <td>R$ {{debit.value | customNumber}}</td>
+        <td>R$ {{debit.calculatedYield | customNumber}}</td>
+        <td align="center"><mat-checkbox [(ngModel)]="debit.consider" (ngModelChange)="recalculateInvestingYields()"></mat-checkbox></td>
+    </tr>
+</table>
+</div>
 
 <div style="height: 100px;"></div>

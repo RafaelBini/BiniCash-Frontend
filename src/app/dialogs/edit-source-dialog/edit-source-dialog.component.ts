@@ -41,7 +41,9 @@ export class EditSourceDialogComponent implements OnInit {
           name: "",
           imageUrl: "https://png.pngtree.com/png-vector/20190227/ourmid/pngtree-vector-bank-icon-png-image_708538.jpg",
           type: "CSV",
-          currencyId: this.currencies[0].id
+          currencyId: this.currencies[0].id,
+          isInvestingSource: false,
+          alreadyPaidTithingValue: 0
         }
       }
 
