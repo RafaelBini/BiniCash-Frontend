@@ -2,7 +2,7 @@
 <mat-dialog-content>
     <p><strong>{{data.sourceName}}</strong> — {{data.transactionDate | customDate:'shortDate'}}</p>
 
-    <h3>Passive income credits</h3>
+    <h3>Passive income remaining before withdrawal</h3>
     <table class="detail_table">
         <tr><th>Date</th><th>Description</th><th>Value</th></tr>
         <tr *ngFor="let item of data.passiveIncomeBreakdown">
@@ -11,7 +11,7 @@
             <td>R$ {{item.value | customNumber}}</td>
         </tr>
         <tr *ngIf="!data.passiveIncomeBreakdown?.length"><td colspan="3">No qualifying passive income credits.</td></tr>
-        <tr class="total_row"><td colspan="2">Passive income total</td><td>R$ {{data.passiveIncomeTotal | customNumber}}</td></tr>
+        <tr class="total_row"><td colspan="2">Passive income still in the source</td><td>R$ {{data.passiveIncomeTotal | customNumber}}</td></tr>
     </table>
 
     <h3>Source balance before withdrawal</h3>
